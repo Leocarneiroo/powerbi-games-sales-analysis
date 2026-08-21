@@ -1,0 +1,106 @@
+table 'games_dashboard csv'
+	lineageTag: 7c8d1291-c6fd-4657-8a2b-ae4d8826374b
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 70be67db-bfbf-406b-a81a-ab0aa3f506f8
+		summarizeBy: sum
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 32c13e34-1d7c-4c15-afa2-6e523ea5c893
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Platform
+		dataType: string
+		lineageTag: cec856d8-d528-4fa3-a4cf-77f49c6dfe68
+		summarizeBy: none
+		sourceColumn: Platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 74dffee5-184e-43de-8930-1a1d3d366ff7
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genre
+		dataType: string
+		lineageTag: d27ae7fa-f431-4335-bf25-75872015dc14
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Publisher
+		dataType: string
+		lineageTag: ca5cec26-c688-49c5-a371-90ace6d6ade9
+		summarizeBy: none
+		sourceColumn: Publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column NA_Sales
+		dataType: double
+		lineageTag: b9acb04f-f24e-459d-95b8-61cac31e8b4d
+		summarizeBy: sum
+		sourceColumn: NA_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column EU_Sales
+		dataType: double
+		lineageTag: a581d5d1-c5c6-4b8c-b880-d228e4f63e68
+		summarizeBy: sum
+		sourceColumn: EU_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column JP_Sales
+		dataType: double
+		lineageTag: afbeeb5c-ecc1-49a8-80fc-25c427068560
+		summarizeBy: sum
+		sourceColumn: JP_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Other_Sales
+		dataType: double
+		lineageTag: 97cd29be-f5f0-479a-961d-a9df80d909ab
+		summarizeBy: sum
+		sourceColumn: Other_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Global_Sales
+		dataType: double
+		lineageTag: 8db1e687-b558-449a-b058-fa6c56b64225
+		summarizeBy: sum
+		sourceColumn: Global_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'games_dashboard csv' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\Leonardo\Downloads\games_dashboard.xlsx"), null, true),
+				    games_dashboard.csv_Sheet = Fonte{[Item="games_dashboard.csv",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(games_dashboard.csv_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Rank", Int64.Type}, {"Name", type text}, {"Platform", type text}, {"Year", Int64.Type}, {"Genre", type text}, {"Publisher", type text}, {"NA_Sales", type number}, {"EU_Sales", type number}, {"JP_Sales", type number}, {"Other_Sales", type number}, {"Global_Sales", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

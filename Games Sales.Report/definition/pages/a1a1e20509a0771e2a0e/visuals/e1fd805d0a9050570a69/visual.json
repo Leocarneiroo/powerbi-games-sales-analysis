@@ -1,0 +1,207 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "e1fd805d0a9050570a69",
+  "position": {
+    "x": 25.117739403453687,
+    "y": 470.204081632653,
+    "z": 8000,
+    "height": 250.17268445839872,
+    "width": 1223.7362637362637,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "games_dashboard csv"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "games_dashboard csv.Name",
+              "nativeQueryRef": "Name"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "games_dashboard csv"
+                        }
+                      },
+                      "Property": "EU_Sales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "games_dashboard csv.EU_Sales",
+              "nativeQueryRef": "EUA",
+              "displayName": "EUA"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "games_dashboard csv"
+                        }
+                      },
+                      "Property": "JP_Sales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "games_dashboard csv.JP_Sales",
+              "nativeQueryRef": "Japao",
+              "displayName": "Japao"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "games_dashboard csv"
+                        }
+                      },
+                      "Property": "NA_Sales"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "games_dashboard csv.NA_Sales",
+              "nativeQueryRef": "NA",
+              "displayName": "NA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "games_dashboard csv"
+                      }
+                    },
+                    "Property": "NA_Sales"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "163.48460663231663D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "games_dashboard csv.EU_Sales"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "185.4737032228529D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "games_dashboard csv.JP_Sales"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "188.94577011356535D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "games_dashboard csv.NA_Sales"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "658.9654752916471D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "games_dashboard csv.Name"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Vendas Por Regiao'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
